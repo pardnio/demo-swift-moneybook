@@ -3,10 +3,13 @@
 > [!NOTE]
 > 此 README 由 [SKILL](https://github.com/agenvoy/skill-readme-generate) 生成。
 
+> [!WARNING]
+> **已於 2026-10-30 封存。** demo-swift-moneybook 不再維護。原始碼仍保留在 GitHub，但不再發布新功能、錯誤修正或安全性更新，也不再受理 issue 與 pull request。
+
 ***
 
 <p align="center">
-<strong>BUILD A WHOLE UIKIT BOOKKEEPING APP IN CHAINS!</strong>
+<strong>A BOOKKEEPING APP INTERFACE, SCREEN BY SCREEN!</strong>
 </p>
 
 <p align="center">
@@ -19,12 +22,11 @@
 
 ***
 
-> Swift UIKit 記帳 App 範例，具備鏈式 View 擴充、動畫支出圓餅圖與計算機式輸入鍵盤
+> 純介面的 Swift UIKit 記帳 App 範例，具備動畫環形圖、當月日曆與計算機式新增畫面
 
 ## 目錄
 
 - [功能特點](#功能特點)
-- [架構](#架構)
 - [授權](#授權)
 - [Author](#author)
 
@@ -32,29 +34,23 @@
 
 > `git clone https://github.com/pardnio/demo-swift-moneybook.git` · [完整文件](./doc.zh.md)
 
-- **鏈式 UIKit 擴充** — 內建的 PPDExtension 讓每個 setter 與 Auto Layout 約束都回傳自身，整個畫面不靠 Storyboard、以一條條鏈式呼叫純程式碼組成。
-- **動畫比例圓餅圖** — 以兩個半圓遮罩搭配 UIViewPropertyAnimator 依序旋轉畫出百分比，不需 Core Graphics 繪圖或第三方圖表套件。
-- **下拉月份選擇器** — 點擊導覽列標題即展開毛玻璃面板，提供 12 個月份網格與前後年切換，箭頭同步旋轉。
-- **自動排版當月日曆** — 依當月首日星期、上月月底與補滿整週的規則即時算出日期格，並標示今天。
-- **計算機式記帳輸入** — 收入分類以 SF Symbols 網格呈現，搭配含日期切換、描述欄與四則運算鍵的數字鍵盤。
+- **首頁** — 顯示月支出與月收入、動畫環形圖，以及每天一張的明細卡片。
+- **月份選擇器** — 從標題展開的模糊面板，包含 12 個月份與年份切換。
+- **日曆** — 顯示當月日期並標示今天，下方是明細清單。
+- **新增畫面** — 以圖示呈現收入與支出分類，下方是計算機式鍵盤。
+- **側邊選單** — 從左側滑入的個人資料面板，附社群按鈕。
 
-## 架構
+<p align="center">
+<img src="../image/home.png" alt="首頁" width="210">
+<img src="../image/month.png" alt="月份選擇器" width="210">
+<img src="../image/date.png" alt="日曆" width="210">
+</p>
 
-> [完整架構](./architecture.zh.md)
-
-```mermaid
-graph TB
-    Scene[SceneDelegate] --> Nav[UINavigationController]
-    Nav --> Home[首頁 homeViewController]
-    Home --> Pie[圓餅圖 homePieView]
-    Home --> Month[月份選擇器]
-    Home --> Drawer[側邊選單 tabLeftView]
-    Home -->|present| Calendar[日曆 calendarViewcontroller]
-    Home -->|present| Add[新增 addViewController]
-    Add --> NumPad[數字鍵盤 numPadView]
-    Ext[PPDExtension] -.-> Home
-    Ext -.-> Add
-```
+<p align="center">
+<img src="../image/income.png" alt="收入分類" width="210">
+<img src="../image/cost.png" alt="支出分類" width="210">
+<img src="../image/tab.png" alt="側邊選單" width="210">
+</p>
 
 ## 授權
 

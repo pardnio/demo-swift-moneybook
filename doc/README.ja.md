@@ -3,10 +3,13 @@
 > [!NOTE]
 > この README は [SKILL](https://github.com/agenvoy/skill-readme-generate) によって生成されました。
 
+> [!WARNING]
+> **2026-10-30 にアーカイブしました。** demo-swift-moneybook の保守は終了しています。ソースコードは GitHub に残りますが、新機能、不具合の修正、セキュリティ更新は公開せず、issue と pull request も受け付けません。
+
 ***
 
 <p align="center">
-<strong>BUILD A WHOLE UIKIT BOOKKEEPING APP IN CHAINS!</strong>
+<strong>A BOOKKEEPING APP INTERFACE, SCREEN BY SCREEN!</strong>
 </p>
 
 <p align="center">
@@ -19,12 +22,11 @@
 
 ***
 
-> チェーン式のビュー拡張、アニメーション付きの支出円グラフ、電卓風の入力キーパッドを備えた Swift UIKit 家計簿アプリのサンプル
+> アニメーション付きドーナツグラフ、月間カレンダー、電卓風の追加画面を備えた、インターフェースのみの Swift UIKit 家計簿アプリのサンプル
 
 ## 目次
 
 - [機能](#機能)
-- [アーキテクチャ](#アーキテクチャ)
 - [ライセンス](#ライセンス)
 - [Author](#author)
 
@@ -32,29 +34,23 @@
 
 > `git clone https://github.com/pardnio/demo-swift-moneybook.git` · [ドキュメント](./doc.ja.md)
 
-- **チェーン式の UIKit 拡張** — 同梱の PPDExtension では、すべての設定メソッドと Auto Layout の制約が自身を返すため、Storyboard のレイアウトなしで、各画面をコードだけで組み立てられます。
-- **アニメーション付きの割合グラフ** — マスクした 2 つの半円を UIViewPropertyAnimator で順に回転させて割合を描きます。Core Graphics の描画も外部のグラフライブラリも使いません。
-- **上から開く月の選択** — ナビゲーションのタイトルをタップすると矢印が回転し、12 か月のグリッドと年の切り替えを備えたぼかしのパネルが下りてきます。
-- **自動で並ぶ月間カレンダー** — 初日の曜日、前月の末尾、週の余りを実行時に計算してグリッドを作り、今日を強調表示します。
-- **電卓風の入力** — SF Symbols で並べた収入カテゴリの下に、日付の切り替え、説明欄、演算キーを備えたキーパッドを配置しています。
+- **ホーム画面** — 月の支出と収入、アニメーション付きのドーナツグラフ、日ごとのカードを表示します。
+- **月の選択** — タイトルから開くぼかしのパネルに、12 か月と年の切り替えを配置しています。
+- **カレンダー** — 今月の日付と今日を表示し、その下に記録の一覧を並べます。
+- **追加画面** — 収入と支出のカテゴリをアイコンで並べ、下に電卓風のキーパッドを配置しています。
+- **サイドメニュー** — 左から滑り込むプロフィールのパネルに、SNS ボタンを並べます。
 
-## アーキテクチャ
+<p align="center">
+<img src="../image/home.png" alt="ホーム画面" width="210">
+<img src="../image/month.png" alt="月の選択" width="210">
+<img src="../image/date.png" alt="カレンダー" width="210">
+</p>
 
-> [アーキテクチャの詳細](./architecture.ja.md)
-
-```mermaid
-graph TB
-    Scene[SceneDelegate] --> Nav[UINavigationController]
-    Nav --> Home[homeViewController]
-    Home --> Pie[homePieView]
-    Home --> Month[月の選択]
-    Home --> Drawer[ドロワー tabLeftView]
-    Home -->|present| Calendar[calendarViewcontroller]
-    Home -->|present| Add[addViewController]
-    Add --> NumPad[numPadView]
-    Ext[PPDExtension] -.-> Home
-    Ext -.-> Add
-```
+<p align="center">
+<img src="../image/income.png" alt="収入のカテゴリ" width="210">
+<img src="../image/cost.png" alt="支出のカテゴリ" width="210">
+<img src="../image/tab.png" alt="サイドメニュー" width="210">
+</p>
 
 ## ライセンス
 
