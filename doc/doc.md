@@ -1,6 +1,6 @@
 # demo-swift-moneybook - Documentation
 
-Last updated: 2026-10-25
+Last updated: 2026-12-26
 
 > Back to [README](../README.md)
 
@@ -16,7 +16,7 @@ Last updated: 2026-10-25
 ### From Source with Xcode
 
 ```bash
-git clone https://github.com/pardnchiu/demo-swift-moneybook.git
+git clone https://github.com/pardnio/demo-swift-moneybook.git
 cd demo-swift-moneybook
 open Moneybook.xcodeproj
 ```
@@ -26,7 +26,7 @@ Select the `Moneybook` target and any iOS 16.4+ simulator in Xcode, then press R
 ### Command-line Build (Simulator)
 
 ```bash
-git clone https://github.com/pardnchiu/demo-swift-moneybook.git
+git clone https://github.com/pardnio/demo-swift-moneybook.git
 cd demo-swift-moneybook
 xcodebuild -project Moneybook.xcodeproj -target Moneybook -sdk iphonesimulator build
 ```

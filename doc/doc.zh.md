@@ -1,6 +1,6 @@
 # demo-swift-moneybook - 技術文件
 
-最後更新：2026-10-25
+最後更新：2026-12-26
 
 > 返回 [README](./README.zh.md)
 
@@ -16,7 +16,7 @@
 ### 從原始碼以 Xcode 執行
 
 ```bash
-git clone https://github.com/pardnchiu/demo-swift-moneybook.git
+git clone https://github.com/pardnio/demo-swift-moneybook.git
 cd demo-swift-moneybook
 open Moneybook.xcodeproj
 ```
@@ -26,7 +26,7 @@ open Moneybook.xcodeproj
 ### 以命令列建置（模擬器）
 
 ```bash
-git clone https://github.com/pardnchiu/demo-swift-moneybook.git
+git clone https://github.com/pardnio/demo-swift-moneybook.git
 cd demo-swift-moneybook
 xcodebuild -project Moneybook.xcodeproj -target Moneybook -sdk iphonesimulator build
 ```
